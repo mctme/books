@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="이해원의 공부 서재 — 직접 움직여 보며 배우는 연극·영화 인터랙티브 교과서와 공부 커리큘럼.">
+<title>Books &amp; Curriculum · 공부 서재</title>
+<style>
+  :root {
+    --paper: #F6F4EE;
+    --paper-deep: #EFEBE1;
+    --surface: #FFFDF8;
+    --ink: #1C1B18;
+    --ink-soft: #57534A;
+    --ink-mute: #8A8478;
+    --line: #DCD6C9;
+    --line-strong: #C2BAAB;
+    --amber: #B4762A;
+    --theater: #8A2E3B;
+    --theater-soft: #F3E4E4;
+    --film: #2C5570;
+    --film-soft: #E2EBF0;
+    --radius: 16px;
+    --max: 1080px;
+    --sans: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard",
+            "Malgun Gothic", "Segoe UI", Roboto, sans-serif;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Nanum Myeongjo", serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    margin: 0;
+    background:
+      radial-gradient(1200px 500px at 50% -180px, rgba(180, 118, 42, 0.10), rgba(180, 118, 42, 0) 70%),
+      var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    line-height: 1.7;
+    word-break: keep-all;
+    -webkit-font-smoothing: antialiased;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  .wrap {
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* ---------- header ---------- */
+  .site-head {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: rgba(246, 244, 238, 0.92);
+    backdrop-filter: saturate(140%) blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .site-head .wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 64px;
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .brand-mark {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background: var(--ink);
+    color: var(--paper);
+    display: grid;
+    place-items: center;
+    font-family: var(--serif);
+    font-size: 1.02rem;
+  }
+  .brand small {
+    display: block;
+    font-family: var(--mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.14em;
+    color: var(--ink-mute);
+    font-weight: 500;
+  }
+  .head-nav {
+    display: flex;
+    gap: 6px;
+    font-size: 0.9rem;
+  }
+  .head-nav a {
+    padding: 6px 11px;
+    border-radius: 999px;
+    color: var(--ink-soft);
+  }
+  .head-nav a:hover {
+    background: var(--paper-deep);
+    color: var(--ink);
+  }
+
+  /* ---------- hero ---------- */
+  .hero {
+    padding: 76px 0 48px;
+    border-bottom: 1px solid var(--line);
+  }
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--amber);
+  }
+  h1.hero-title {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: clamp(2.3rem, 6vw, 3.6rem);
+    line-height: 1.16;
+    letter-spacing: -0.02em;
+    margin: 14px 0 18px;
+  }
+  .hero-lead {
+    max-width: 62ch;
+    margin: 0;
+    color: var(--ink-soft);
+    font-size: clamp(1rem, 2.4vw, 1.12rem);
+  }
+  .hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 22px;
+    margin-top: 26px;
+    font-family: var(--mono);
+    font-size: 0.74rem;
+    letter-spacing: 0.06em;
+    color: var(--ink-mute);
+  }
+
+  /* ---------- sections ---------- */
+  section.block {
+    padding: 64px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  section.block:last-of-type { border-bottom: none; }
+
+  .block-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 18px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+  }
+  .block-kicker {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    color: var(--ink-mute);
+    text-transform: uppercase;
+  }
+  h2.block-title {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: clamp(1.5rem, 3.4vw, 2rem);
+    letter-spacing: -0.015em;
+    margin: 8px 0 8px;
+  }
+  .block-desc {
+    margin: 0;
+    max-width: 64ch;
+    color: var(--ink-soft);
+    font-size: 0.98rem;
+  }
+
+  /* ---------- book cards ---------- */
+  .book-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 22px;
+  }
+  .book-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 26px 26px 22px 32px;
+    box-shadow: 0 1px 0 rgba(28, 27, 24, 0.03), 0 18px 40px -30px rgba(28, 27, 24, 0.45);
+    overflow: hidden;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+  }
+  .book-card::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 6px;
+    background: var(--spine);
+  }
+  .book-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--line-strong);
+    box-shadow: 0 1px 0 rgba(28, 27, 24, 0.04), 0 26px 50px -28px rgba(28, 27, 24, 0.5);
+  }
+  .book-card.theater { --spine: var(--theater); }
+  .book-card.film { --spine: var(--film); }
+
+  .card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .card-glyph {
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    font-size: 1.4rem;
+    background: var(--paper-deep);
+    border: 1px solid var(--line);
+  }
+  .card-tag {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    color: var(--ink-mute);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 3px 9px;
+    background: var(--paper);
+    white-space: nowrap;
+  }
+  .card-title {
+    font-family: var(--serif);
+    font-size: 1.5rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    margin: 0 0 4px;
+  }
+  .card-sub {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    color: var(--ink-mute);
+    margin: 0 0 14px;
+  }
+  .card-desc {
+    margin: 0 0 18px;
+    color: var(--ink-soft);
+    font-size: 0.94rem;
+  }
+  .card-facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 22px;
+  }
+  .fact {
+    font-size: 0.75rem;
+    color: var(--ink-soft);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 3px 9px;
+  }
+  .card-cta {
+    margin-top: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 700;
+    font-size: 0.94rem;
+  }
+  .theater .card-cta { color: var(--theater); }
+  .film .card-cta { color: var(--film); }
+  .card-cta .arrow { transition: transform 0.18s ease; }
+  .book-card:hover .card-cta .arrow { transform: translateX(4px); }
+
+  /* ---------- curriculum ---------- */
+  .curriculum {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 30px;
+    align-items: start;
+  }
+  .shelf {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .shelf-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--line);
+  }
+  .shelf-row:last-child { border-bottom: none; }
+  .shelf-spine {
+    width: 9px;
+    height: 34px;
+    border-radius: 3px;
+    background: var(--line-strong);
+    flex: none;
+  }
+  .shelf-row.warm .shelf-spine { background: var(--amber); }
+  .shelf-row.cool .shelf-spine { background: var(--film); }
+  .shelf-row.deep .shelf-spine { background: var(--theater); }
+  .shelf-text {
+    min-width: 0;
+    flex: 1;
+  }
+  .shelf-text strong {
+    display: block;
+    font-size: 0.96rem;
+    letter-spacing: -0.01em;
+  }
+  .shelf-text span {
+    display: block;
+    color: var(--ink-mute);
+    font-size: 0.82rem;
+  }
+  .shelf-badge {
+    font-family: var(--mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.08em;
+    color: var(--ink-mute);
+    border: 1px dashed var(--line-strong);
+    border-radius: 999px;
+    padding: 3px 9px;
+    white-space: nowrap;
+  }
+
+  .note-card {
+    background: linear-gradient(180deg, #FFFDF8, #F4F0E6);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 24px 24px 22px;
+  }
+  .note-card h3 {
+    font-family: var(--serif);
+    font-size: 1.18rem;
+    margin: 0 0 10px;
+    letter-spacing: -0.01em;
+  }
+  .note-card p {
+    margin: 0 0 14px;
+    color: var(--ink-soft);
+    font-size: 0.92rem;
+  }
+  .note-card ol {
+    margin: 0;
+    padding-left: 18px;
+    color: var(--ink-soft);
+    font-size: 0.9rem;
+  }
+  .note-card li { margin-bottom: 8px; }
+  .note-card code {
+    font-family: var(--mono);
+    font-size: 0.82em;
+    background: var(--paper-deep);
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 1px 5px;
+  }
+
+  /* ---------- footer ---------- */
+  .site-foot {
+    border-top: 1px solid var(--line);
+    padding: 30px 0 calc(38px + env(safe-area-inset-bottom, 0px));
+    color: var(--ink-mute);
+    font-size: 0.82rem;
+  }
+  .site-foot .wrap {
+    display: flex;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .site-foot .mono {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
+  }
+
+  @media (max-width: 820px) {
+    .curriculum { grid-template-columns: 1fr; }
+    .hero { padding: 54px 0 40px; }
+    section.block { padding: 48px 0; }
+    .head-nav { font-size: 0.84rem; }
+    .head-nav a { padding: 6px 8px; }
+    .book-card { padding: 22px 20px 20px 26px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="./">
+      <span class="brand-mark">書</span>
+      <span>
+        Books &amp; Curriculum
+        <small>공부 서재 · 이해원</small>
+      </span>
+    </a>
+    <nav class="head-nav" aria-label="주 내비게이션">
+      <a href="#books">교과서</a>
+      <a href="#curriculum">커리큘럼</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="eyebrow">Interactive Books · Study Shelf</div>
+      <h1 class="hero-title">읽는 교과서에서,<br>직접 움직이는 교과서로.</h1>
+      <p class="hero-lead">
+        연출론을 외우는 대신 배우를 옮기고, 조명을 켜고, 컷을 당겨 보는 서재입니다.
+        연극과 영화를 각각 한 권의 독립된 교과서로 나누고, 그 옆에 공부 커리큘럼과 노트를 놓았습니다.
+        모든 교과서는 외부 라이브러리 없이 단일 HTML로 동작합니다.
+      </p>
+      <div class="hero-meta">
+        <span>2 INTERACTIVE BOOKS</span>
+        <span>11 LIVE LABS</span>
+        <span>22 CHAPTERS</span>
+        <span>ZERO EXTERNAL DEPENDENCIES</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="books">
+    <div class="wrap">
+      <div class="block-head">
+        <div>
+          <div class="block-kicker">01 · Interactive Books</div>
+          <h2 class="block-title">인터랙티브 교과서</h2>
+          <p class="block-desc">두 권은 서로 섞이지 않는 독립된 교과서입니다. 각 권의 서가·챕터·실험실·코스는 그 매체만을 위해 구성했습니다.</p>
+        </div>
+      </div>
+
+      <div class="book-grid">
+        <a class="book-card theater" href="./theater/">
+          <div class="card-top">
+            <span class="card-glyph" aria-hidden="true">🎭</span>
+            <span class="card-tag">STAGEBOOKS</span>
+          </div>
+          <h3 class="card-title">연극 교과서</h3>
+          <p class="card-sub">희곡과 갈등 · 무대 미장센 · 무대 조명 · 무대 음향</p>
+          <p class="card-desc">
+            희곡의 갈등과 3막, 프로시니엄 위의 미장센, 구역 조명과 핀스포트, 대극장의 잔향과 침묵,
+            배우의 동선과 블로킹까지 — 무대의 문법을 직접 움직여 보며 배우는 연극 연출 교과서.
+          </p>
+          <div class="card-facts">
+            <span class="fact">5권</span>
+            <span class="fact">10 챕터</span>
+            <span class="fact">실험실 5개</span>
+            <span class="fact">코스 3개</span>
+          </div>
+          <span class="card-cta">연극 교과서 열기 <span class="arrow" aria-hidden="true">→</span></span>
+        </a>
+
+        <a class="book-card film" href="./film/">
+          <div class="card-top">
+            <span class="card-glyph" aria-hidden="true">🎬</span>
+            <span class="card-tag">CINEBOOKS</span>
+          </div>
+          <h3 class="card-title">영화 교과서</h3>
+          <p class="card-sub">시나리오와 3막 · 화면비 · 렌즈와 3점 조명 · 컷과 사운드</p>
+          <p class="card-desc">
+            시나리오의 3막과 지면 문법, 화면비와 프레임 구도, 렌즈 화각과 심도, 3점 조명,
+            쿨레쇼프의 컷 리듬과 J/L컷 사운드까지 — 스크린의 문법을 직접 조작하며 배우는 영화 연출 교과서.
+          </p>
+          <div class="card-facts">
+            <span class="fact">4권</span>
+            <span class="fact">12 챕터</span>
+            <span class="fact">실험실 6개</span>
+            <span class="fact">코스 4개</span>
+          </div>
+          <span class="card-cta">영화 교과서 열기 <span class="arrow" aria-hidden="true">→</span></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="curriculum">
+    <div class="wrap">
+      <div class="block-head">
+        <div>
+          <div class="block-kicker">02 · Curriculum &amp; Notes</div>
+          <h2 class="block-title">공부 커리큘럼 &amp; 노트</h2>
+          <p class="block-desc">교과서 옆에 두는 서가입니다. 새 주제를 마크다운이나 HTML로 정리해 한 권씩 꽂아 두면, 이 서재 하나에서 이어서 펼칠 수 있습니다.</p>
+        </div>
+      </div>
+
+      <div class="curriculum">
+        <div class="shelf" aria-label="커리큘럼 서가">
+          <div class="shelf-row deep">
+            <span class="shelf-spine" aria-hidden="true"></span>
+            <div class="shelf-text">
+              <strong>연극 · 영화 연출 노트</strong>
+              <span>두 교과서를 읽으며 남긴 장면 분석과 감상 메모</span>
+            </div>
+            <span class="shelf-badge">준비 중</span>
+          </div>
+          <div class="shelf-row warm">
+            <span class="shelf-spine" aria-hidden="true"></span>
+            <div class="shelf-text">
+              <strong>주제별 미니 커리큘럼</strong>
+              <span>관심 주제를 4~6주 분량으로 묶은 학습 경로</span>
+            </div>
+            <span class="shelf-badge">준비 중</span>
+          </div>
+          <div class="shelf-row cool">
+            <span class="shelf-spine" aria-hidden="true"></span>
+            <div class="shelf-text">
+              <strong>새 교과서 슬롯</strong>
+              <span>다음에 만들 인터랙티브 교과서 한 권</span>
+            </div>
+            <span class="shelf-badge">준비 중</span>
+          </div>
+        </div>
+
+        <div class="note-card">
+          <h3>새 주제를 꽂는 방법</h3>
+          <p>이 서재는 폴더 하나가 한 권이 되는 구조입니다. 정적인 정리는 마크다운으로, 직접 조작하는 교과서는 단일 HTML로 두면 됩니다.</p>
+          <ol>
+            <li>저장소에 주제 폴더를 만들고 <code>index.html</code>을 둡니다. 예: <code>notes/</code>, <code>lighting/</code></li>
+            <li>교과서라면 위의 두 권처럼 서가·챕터·실험실 구조를 그 폴더 안에 넣습니다.</li>
+            <li>이 페이지의 카드에 링크 한 줄을 추가하면 서재에 새 책이 꽂힙니다.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div>
+      <strong>Books &amp; Curriculum</strong> · 이해원의 공부 서재
+    </div>
+    <div class="mono">STAGEBOOKS + CINEBOOKS · SINGLE HTML EDITION</div>
+  </div>
+</footer>
+
+</body>
+</html>
