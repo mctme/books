@@ -248,7 +248,7 @@
         "aria-current": idx === 0 ? "true" : "false"
       }, [
         node("span", { class: "pn" }, [document.createTextNode(rec.data.numeral || String(idx + 1))]),
-        document.createTextNode(rec.data.title || ("파트 " + (idx + 1)))
+        document.createTextNode(String(rec.data.title || ("파트 " + (idx + 1))).split("—")[0].trim())
       ]);
       pill.addEventListener("click", function () {
         jumpTo(rec.id);
@@ -374,7 +374,7 @@
       node("span", { class: "m-meta" }, [
         m.est ? text("span", "m-est", m.est) : null,
         countEl,
-        text("span", "m-chev", "▾")
+        text("span", "m-chev")
       ])
     ]);
 
@@ -423,13 +423,13 @@
           if (reading.why) {
             rb.appendChild(node("p", { class: "r-why" }, [
               text("b", null, "왜"),
-              document.createTextNode(reading.why)
+              document.createTextNode(" " + reading.why)
             ]));
           }
           if (reading.focus) {
             rb.appendChild(node("p", { class: "r-focus" }, [
               text("b", null, reading.type === "film" || reading.type === "performance" ? "볼 것" : "읽을 것"),
-              document.createTextNode(reading.focus)
+              document.createTextNode(" " + reading.focus)
             ]));
           }
           var li = node("li", { class: "reading" + (input.checked ? " done" : "") }, [label, rb]);
