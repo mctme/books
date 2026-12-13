@@ -151,9 +151,9 @@ window.CURRICULUM_DATA = {
             }
           ],
           interactiveLink: {
-            label: "무대 형태와 관객 시선 — 연극 교과서 실험실",
-            href: "../../theater/#shelf",
-            note: "프로시니엄·스러스트·원형 무대를 바꿔 보며, 그리스 극장의 관객 위치가 왜 그런 발성을 요구했는지 몸으로 확인."
+            label: "무대 미장센 구도 — 연극 교과서 실험실",
+            href: "../../theater/#/lab/mise",
+            note: "배우와 소품의 위치를 바꿔 보며, 1만 5천 석의 넓은 관객석이 왜 단순하고 강한 구도를 요구했는지 확인."
           }
         },
         {
@@ -257,7 +257,7 @@ window.CURRICULUM_DATA = {
           ],
           interactiveLink: {
             label: "무대 블로킹과 시선 삼각형 — 연극 교과서",
-            href: "../../theater/#shelf",
+            href: "../../theater/#/lab/blocking",
             note: "돌출 무대에서 관객이 삼면에 있을 때, 배우의 동선과 시선이 어떻게 달라져야 하는지 실험."
           }
         },
@@ -372,7 +372,7 @@ window.CURRICULUM_DATA = {
           ],
           interactiveLink: {
             label: "갈등의 단위와 3막 긴장 곡선 — 연극 교과서",
-            href: "../../theater/#shelf",
+            href: "../../theater/#/lab/narrative",
             note: "노라의 각 장면을 목표·장애물·행동으로 분해해 보면, 사실주의 대화가 얼마나 정교한 갈등 구조인지 보인다."
           }
         },
@@ -524,7 +524,7 @@ window.CURRICULUM_DATA = {
           ],
           interactiveLink: {
             label: "무대 미장센 구도 실험실 — 연극 교과서",
-            href: "../../theater/#shelf",
+            href: "../../theater/#/lab/mise",
             note: "같은 대본을 다른 구도로 배치해 보면, 연출가의 선택이 텍스트의 의미를 어떻게 바꾸는지 체감할 수 있다."
           }
         }
@@ -1048,7 +1048,7 @@ window.CURRICULUM_DATA = {
           ],
           interactiveLink: {
             label: "무대 음향·잔향과 대사 침묵 실험실 — 연극 교과서",
-            href: "../../theater/#shelf",
+            href: "../../theater/#/lab/sound",
             note: "잔향 시간과 객석 규모를 바꿔 보면, 대극장과 소극장에서 같은 대사가 어떻게 다르게 들리는지 알 수 있다."
           }
         },
@@ -1103,7 +1103,7 @@ window.CURRICULUM_DATA = {
           ],
           interactiveLink: {
             label: "무대 블로킹과 시선 유도 — 연극 교과서",
-            href: "../../theater/#shelf",
+            href: "../../theater/#/lab/blocking",
             note: "에포트와 뷰포인트로 익힌 움직임을 무대 위 동선으로 옮겨 보면, 몸의 의미가 공간과 만나는 지점이 보인다."
           }
         },

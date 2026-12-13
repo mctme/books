@@ -145,9 +145,9 @@ window.CURRICULUM_DATA = {
             }
           ],
           interactiveLink: {
-            label: "화면비와 프레임 구도 실험실 — 영화 교과서",
-            href: "../../film/#shelf",
-            note: "초기 영화의 정사각형에 가까운 프레임과 오늘날의 와이드스크린을 비교하면, 화면비가 서사의 정보량을 어떻게 바꾸는지 보인다."
+            label: "프레임 구도와 미장센 실험실 — 영화 교과서",
+            href: "../../film/#/lab/mise",
+            note: "초기 영화의 정사각형에 가까운 프레임과 오늘날의 와이드스크린을 비교하며, 프레임이 서사의 정보량을 어떻게 바꾸는지 확인."
           }
         },
         {
@@ -251,7 +251,7 @@ window.CURRICULUM_DATA = {
           ],
           interactiveLink: {
             label: "쿨레쇼프 컷 리듬 실험실 — 영화 교과서",
-            href: "../../film/#shelf",
+            href: "../../film/#/lab/kuleshov",
             note: "같은 얼굴에 다른 쇼트를 붙여 보면 쿨레쇼프 효과를 직접 만들 수 있다. 편집이 의미를 어떻게 바꾸는지 체감."
           }
         },
@@ -365,8 +365,8 @@ window.CURRICULUM_DATA = {
             }
           ],
           interactiveLink: {
-            label: "3점 조명과 렌즈 심도 실험실 — 영화 교과서",
-            href: "../../film/#shelf",
+            label: "3점 조명과 키아로스쿠로 실험실 — 영화 교과서",
+            href: "../../film/#/lab/lighting",
             note: "누아르의 키아로스쿠로와 스튜디오의 광택을 직접 조명 비율로 비교해 볼 수 있다."
           }
         },
@@ -470,7 +470,7 @@ window.CURRICULUM_DATA = {
           ],
           interactiveLink: {
             label: "렌즈 화각과 심도 실험실 — 영화 교과서",
-            href: "../../film/#shelf",
+            href: "../../film/#/lab/optics",
             note: "조리개와 초점 거리를 바꿔 가며 딥포커스가 어떻게 전경과 후경을 동시에 살리는지 확인."
           }
         }
@@ -837,9 +837,9 @@ window.CURRICULUM_DATA = {
             }
           ],
           interactiveLink: {
-            label: "3막 구조·컷 리듬·화면비 실험실 — 영화 교과서",
-            href: "../../film/#shelf",
-            note: "연속 편집의 규칙을 직접 어겨 보면, 180도 법칙이 왜 관객의 공간 인식과 연결되는지 이해된다."
+            label: "컷 리듬과 연속 편집 실험실 — 영화 교과서",
+            href: "../../film/#/lab/kuleshov",
+            note: "쇼트를 이어 붙이고 순서를 바꿔 보면, 편집이 공간 인식과 의미를 어떻게 만드는지 이해된다."
           }
         },
         {
@@ -1011,7 +1011,7 @@ window.CURRICULUM_DATA = {
           ],
           interactiveLink: {
             label: "무대 음향과 잔향 실험실 — 연극 교과서",
-            href: "../../theater/#shelf",
+            href: "../../theater/#/lab/sound",
             note: "잔향과 거리감을 바꿔 보면, 영화의 근접 수음이 왜 '작은 소리'가 아니라 '가까운 소리'인지 이해된다."
           }
         },
