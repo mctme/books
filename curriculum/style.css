@@ -88,6 +88,7 @@ button { font: inherit; color: inherit; }
 }
 .head-left { display: flex; align-items: center; gap: 14px; min-width: 0; }
 .back-link {
+  flex: none;
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -104,6 +105,7 @@ button { font: inherit; color: inherit; }
   display: flex;
   align-items: center;
   gap: 8px;
+  min-width: 0;
   font-family: var(--serif);
   font-weight: 600;
   font-size: 1.02rem;
