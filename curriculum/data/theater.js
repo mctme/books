@@ -248,6 +248,14 @@ window.CURRICULUM_DATA = {
             },
             {
               type: "book",
+              title: "빈 공간",
+              author: "피터 브룩",
+              year: "1968년",
+              why: "무대를 비우면 무엇이 남는지를 탐구한 책. 배경 그림 없이 대사와 배우만으로 장소를 만드는 셰익스피어 시대의 조건을 오늘의 관점에서 다시 보게 한다.",
+              focus: "관객의 상상이 배경을 대신하는 방식, '즉흥 연극'과 '거룩한 연극'의 구분."
+            },
+            {
+              type: "book",
               title: "Will in the World: How Shakespeare Became Shakespeare",
               author: "스티븐 그린블랫",
               year: "2004년",
