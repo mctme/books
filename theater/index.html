@@ -3869,9 +3869,9 @@ function renderHomeView(scrollTarget) {
                 '<span>STAGE 1.60 : 1</span>' +
               '</div>' +
               '<div class="hero-plate-stats">' +
-                '<div><div class="plate-stat-num">' + String(BOOKS.length).padStart(2, "0") + '</div><div class="plate-stat-label">권의 교과서</div></div>' +
-                '<div><div class="plate-stat-num">' + CHAPTERS.length + '</div><div class="plate-stat-label">개의 본문 챕터</div></div>' +
-                '<div><div class="plate-stat-num">' + String(LAB_META.length).padStart(2, "0") + '</div><div class="plate-stat-label">개의 실시간 실험실</div></div>' +
+                '<div><div class="plate-stat-num">' + String(BOOKS.length).padStart(2, "0") + '</div><div class="plate-stat-label">권</div></div>' +
+                '<div><div class="plate-stat-num">' + CHAPTERS.length + '</div><div class="plate-stat-label">챕터</div></div>' +
+                '<div><div class="plate-stat-num">' + String(LAB_META.length).padStart(2, "0") + '</div><div class="plate-stat-label">실험실</div></div>' +
               '</div>' +
               '<ul class="hero-plate-list">' + plateListHtml + '</ul>' +
             '</div>' +
@@ -4224,14 +4224,7 @@ function renderLabStudioView(labId, queryParams) {
     return;
   }
   const app = document.getElementById("app");
-  const order = mediaMode === "all" ? LAB_META : (function () {
-    const priority = mediaMode === "theater"
-      ? ["blocking", "lighting", "sound", "narrative", "mise", "optics", "kuleshov"]
-      : ["optics", "kuleshov", "lighting", "sound", "mise", "narrative", "blocking"];
-    return LAB_META.slice().sort(function (a, b) {
-      return priority.indexOf(a.id) - priority.indexOf(b.id);
-    });
-  })();
+  const order = LAB_META;
   const idx = order.findIndex(function (l) { return l.id === labId; });
   const prevLab = idx > 0 ? order[idx - 1] : null;
   const nextLab = idx >= 0 && idx < order.length - 1 ? order[idx + 1] : null;
@@ -4468,7 +4461,7 @@ function createNarrativeArcLab() {
 
   const PRESETS = {
     standard: {
-      label: "할리우드 3막 표준",
+      label: "3막 표준 구조",
       runtime: 120,
       points: [
         { x: 3, y: 18 },
