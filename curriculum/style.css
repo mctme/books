@@ -615,10 +615,10 @@ html[data-subject="film"] .module.flash { animation-name: flash-film; }
   display: none;
   padding: 2px 20px 22px 58px;
 }
+.module-body > * { max-width: 56em; }
 .module.open .module-body { display: block; }
 .overview {
   margin: 6px 0 16px;
-  max-width: 46em;
   font-size: 0.95rem;
   color: #2B2924;
   line-height: 1.82;
@@ -723,7 +723,7 @@ html[data-subject="film"] .module.flash { animation-name: flash-film; }
 .check input:checked + .box { background: var(--accent); border-color: var(--accent); }
 .check input:checked + .box::after { opacity: 1; transform: rotate(45deg) scale(1); }
 .check input:focus-visible + .box { box-shadow: 0 0 0 3px var(--accent-soft); }
-.r-body { min-width: 0; flex: 1; max-width: 46em; }
+.r-body { min-width: 0; flex: 1; }
 .r-title {
   margin: 0 0 5px;
   font-size: 0.92rem;
