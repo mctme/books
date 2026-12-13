@@ -379,6 +379,13 @@ button { font: inherit; color: inherit; }
 }
 #search::placeholder { color: var(--ink-mute); }
 #search:focus { border-color: var(--accent); outline: none; box-shadow: 0 0 0 3px var(--accent-soft); }
+#search::-webkit-search-decoration,
+#search::-webkit-search-cancel-button,
+#search::-webkit-search-results-button {
+  -webkit-appearance: none;
+  appearance: none;
+  display: none;
+}
 .search-clear {
   position: absolute;
   right: 8px;
@@ -703,8 +710,8 @@ html[data-subject="film"] .module.flash { animation-name: flash-film; }
 .check .box::after {
   content: "";
   position: absolute;
-  left: 7px;
-  top: 3px;
+  left: 8px;
+  top: 6px;
   width: 5px;
   height: 9px;
   border-right: 2px solid #fff;

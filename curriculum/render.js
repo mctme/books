@@ -237,7 +237,7 @@
   }
 
   /* ---------------------------------------------------------------- part nav */
-  var pillRow = node("div", { class: "partnav-scroll", role: "tablist", "aria-label": "파트 바로가기" }, []);
+  var pillRow = node("div", { class: "partnav-scroll", "aria-label": "파트 바로가기" }, []);
   var pills = [];
   for (var pp = 0; pp < flatParts.length; pp++) {
     (function (rec, idx) {
@@ -544,8 +544,13 @@
       }
       rec.visible = visible;
       rec.el.classList.toggle("hide", !visible);
-      if (visible && nq) rec.el.classList.add("force-open");
-      else rec.el.classList.remove("force-open");
+      if (visible && nq) {
+        rec.el.classList.add("force-open");
+        if (rec.head) rec.head.setAttribute("aria-expanded", "true");
+      } else {
+        rec.el.classList.remove("force-open");
+        if (rec.head) rec.head.setAttribute("aria-expanded", rec.open ? "true" : "false");
+      }
       if (visible) shown++;
     }
 
@@ -559,6 +564,20 @@
 
     if (shown > 0) emptyMsg.setAttribute("hidden", "hidden");
     else emptyMsg.removeAttribute("hidden");
+
+    if (nq || filterMode !== "all" || trackIds) {
+      var visParts = [];
+      for (var vp = 0; vp < partRefs.length; vp++) {
+        for (var vm = 0; vm < partRefs[vp].mods.length; vm++) {
+          if (partRefs[vp].mods[vm].visible) { visParts.push(partRefs[vp]); break; }
+        }
+      }
+      if (visParts.length === 1) {
+        for (var pk = 0; pk < pills.length; pk++) {
+          pills[pk].btn.setAttribute("aria-current", pills[pk].rec === visParts[0] ? "true" : "false");
+        }
+      }
+    }
 
     var note = shown + " / " + mods.length + " 모듈";
     if (nq) note += " · ‘" + q.trim() + "’ 검색";
